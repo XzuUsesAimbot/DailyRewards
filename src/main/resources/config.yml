@@ -1,0 +1,55 @@
+reward:
+  # Fallback gift for all seven days when the cycle section is absent (1.0 configs).
+  material: DIAMOND
+  quantity: 3
+  cooldown-seconds: 86400
+  # Time after the cooldown expires to continue the streak. Missing it restarts day 1.
+  # When omitted, this defaults to cooldown-seconds.
+  claim-window-seconds: 86400
+
+# Once day 7 is claimed, the next eligible claim starts a new cycle.
+cycle:
+  '1': {material: DIAMOND, quantity: 3}
+  '2': {material: GOLD_INGOT, quantity: 8}
+  '3': {material: EMERALD, quantity: 6}
+  '4': {material: EXPERIENCE_BOTTLE, quantity: 12}
+  '5': {material: GOLDEN_CARROT, quantity: 16}
+  '6': {material: DIAMOND, quantity: 5}
+  '7': {material: NETHERITE_SCRAP, quantity: 1}
+
+gui:
+  title: '<bold><gradient:#8064bc:#ad741d>Daily Rewards</gradient></bold>'
+  border: BLUE_STAINED_GLASS_PANE
+  locked-icon: CLOCK
+  available-name: '<#72ff97><bold>✦ Ready to claim'
+  locked-name: '<#adb8d5>◇ Locked'
+  reward-line: '<gray>Reward  <white><quantity> × <material>'
+  available-line: '<green>Left-click to collect.'
+  locked-line: '<gray>Cooldown  <#bec8df><remaining>'
+
+# Optional in existing configs. Colors are 2–8 colon-separated RGB hex codes.
+visuals:
+  animate: true
+  interval-ticks: 4  # 3..20 ticks between frames
+  cycle-ticks: 100   # 40..1200 ticks per full oscillation
+  colors:
+    claimed: '#ffab30:#fff38a:#ffab30'
+    ready: '#ff687e:#ffdf64:#69ffa4:#68ccff:#c58aff:#ff687e'
+    locked: '#82bcff:#b796ff:#82bcff'
+    grand: '#ffd35d:#ff96c6:#c28aff:#ffd35d'
+  glint: true
+  sound-enabled: true
+  claim-sound: minecraft:entity.player.levelup
+  particles-enabled: true
+  particle-count: 6  # 1..16, visible only to the claimant
+
+messages:
+  denied: '<red>You do not have permission.'
+  player-only: '<yellow>Only players can open the reward menu.'
+  usage: '<yellow>Usage: /dailyrewards [reload]'
+  claimed: '<green>Collected <quantity> × <material>!'
+  full: '<yellow>Make room in your inventory, then try again.'
+  cooldown: '<yellow>Your next reward is available in <remaining>.'
+  unavailable: '<red>Rewards are unavailable. Please contact an administrator.'
+  reloaded: '<green>Reward configuration reloaded.'
+  invalid: '<red>Reload failed. Previous settings retained; check the server log.'
